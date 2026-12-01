@@ -5,8 +5,9 @@ Type=StaticCode
 Version=13.1
 @EndOfDesignText@
 'Database code module
-'Saves every finished game in a SQLite database so the leaderboard
-'and the player profile are kept even after the app is closed.
+'Stores the questions (words and hints) and every finished game in a SQLite
+'database, so scores, the leaderboard and the player profile are kept even
+'after the app is closed.
 
 Sub Process_Globals
 	Private SQL1 As SQL
@@ -16,6 +17,80 @@ Public Sub Init
 	If SQL1.IsInitialized Then Return
 	SQL1.Initialize(File.DirInternal, "vocarush.db", True)
 	SQL1.ExecNonQuery("CREATE TABLE IF NOT EXISTS scores (id INTEGER PRIMARY KEY AUTOINCREMENT, player TEXT, mode TEXT, score INTEGER, played_at INTEGER)")
+	SQL1.ExecNonQuery("CREATE TABLE IF NOT EXISTS questions (id INTEGER PRIMARY KEY AUTOINCREMENT, mode TEXT NOT NULL, word TEXT NOT NULL, hint TEXT NOT NULL, UNIQUE (mode, word))")
+	SeedQuestions
+End Sub
+
+'Adds the starting questions the first time the app runs.
+'The transaction makes sure that either all of them are saved or none are.
+Private Sub SeedQuestions
+	Dim count As Int = SQL1.ExecQuerySingleResult("SELECT COUNT(*) FROM questions")
+	If count > 0 Then Return
+	SQL1.BeginTransaction
+	Try
+		AddQuestion("Kid", "Animal", "A living creature that is not a human or plant.")
+		AddQuestion("Kid", "Banana", "A long curved fruit with a yellow skin.")
+		AddQuestion("Kid", "Garden", "A plot of ground where plants such as flowers and vegetables are grown.")
+		AddQuestion("Kid", "Pencil", "A tool used for writing or drawing.")
+		AddQuestion("Kid", "Window", "An opening in a wall, typically covered with glass.")
+		AddQuestion("Kid", "Rainbow", "A colorful arc that appears in the sky when sunlight shines on raindrops.")
+		AddQuestion("Kid", "Pocket", "A small pouch sewn into clothing for carrying items.")
+		AddQuestion("Kid", "Turtle", "A slow-moving reptile with a shell.")
+		AddQuestion("Kid", "Pillow", "A soft cushion for supporting the head while sleeping.")
+		AddQuestion("Kid", "Button", "A small, round object used to fasten clothes.")
+		AddQuestion("Average", "Bizarre", "Very strange or unusual.")
+		AddQuestion("Average", "Knowledge", "Information, understanding, or skill gained from experience or education.")
+		AddQuestion("Average", "Grammar", "The rules of a language for speaking and writing correctly.")
+		AddQuestion("Average", "Rhythm", "A strong, regular repeated pattern of sound or movement.")
+		AddQuestion("Average", "Courage", "The ability to do something that frightens one; bravery.")
+		AddQuestion("Average", "Priority", "Something that is more important than other things and should be dealt with first.")
+		AddQuestion("Average", "Puzzle", "A game or problem that tests a person's ingenuity or knowledge.")
+		AddQuestion("Average", "Journey", "An act of traveling from one place to another.")
+		AddQuestion("Average", "Believe", "To accept that something is true, especially without proof.")
+		AddQuestion("Average", "Whisper", "To speak very softly using one's breath rather than one's voice.")
+		AddQuestion("Extreme", "Pseudonym", "A fictitious name used by an author.")
+		AddQuestion("Extreme", "Onomatopoeia", "A word that imitates a sound.")
+		AddQuestion("Extreme", "Obfuscate", "To make something unclear or unintelligible.")
+		AddQuestion("Extreme", "Conscientious", "Wishing to do what's right; diligent.")
+		AddQuestion("Extreme", "Rendezvous", "A meeting at an agreed time and place.")
+		AddQuestion("Extreme", "Bureaucracy", "A system of government with many departments.")
+		AddQuestion("Extreme", "Aesthetic", "Concerned with beauty or the appreciation of beauty.")
+		AddQuestion("Extreme", "Rhythm", "A strong, regular repeated pattern of sound or movement.")
+		AddQuestion("Extreme", "Camouflage", "The act of blending in with surroundings.")
+		AddQuestion("Extreme", "Dilemma", "A situation where a tough decision must be made.")
+		SQL1.TransactionSuccessful
+	Catch
+		Log(LastException)
+	End Try
+	SQL1.EndTransaction
+End Sub
+
+Private Sub AddQuestion(Mode As String, Word As String, Hint As String)
+	SQL1.ExecNonQuery2("INSERT INTO questions (mode, word, hint) VALUES (?, ?, ?)", _
+		Array As Object(Mode, Word, Hint))
+End Sub
+
+'Returns all the words of a mode
+Public Sub GetWords(Mode As String) As List
+	Init
+	Dim words As List
+	words.Initialize
+	Dim rs As ResultSet = SQL1.ExecQuery2("SELECT word FROM questions WHERE mode = ? ORDER BY id", Array As String(Mode))
+	Do While rs.NextRow
+		words.Add(rs.GetString("word"))
+	Loop
+	rs.Close
+	Return words
+End Sub
+
+'Returns the hint of a word in a mode
+Public Sub GetHint(Mode As String, Word As String) As String
+	Init
+	Dim hint As String = "No hint available."
+	Dim rs As ResultSet = SQL1.ExecQuery2("SELECT hint FROM questions WHERE mode = ? AND word = ?", Array As String(Mode, Word))
+	If rs.NextRow Then hint = rs.GetString("hint")
+	rs.Close
+	Return hint
 End Sub
 
 'Saves one finished game

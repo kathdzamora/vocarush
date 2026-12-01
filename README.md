@@ -30,6 +30,7 @@ VocaRush reads a word aloud with text-to-speech, and the player has to type the 
 - **Text-to-speech:** each word is spoken aloud, and the player can replay it
 - **Timed rounds:** 15 seconds per word and 3 lives per game
 - **Hints:** a short definition is available for every word
+- **Question database:** each level's words and hints are stored in SQLite
 - **Persistent leaderboard:** the top 10 scores for each level are stored in SQLite and kept after the app is closed
 - **Player profile:** shows the player's overall score (best Kid + Average + Extreme score) and overall ranking
 - **Results screen:** shows the final score and level at the end of each game
@@ -64,7 +65,7 @@ I worked on this team project as the **Mobile Developer** and led the team as **
 VocaRush/
 ├── spellingGame.b4a      # Main project file (name entry screen)
 ├── Starter.bas           # App service: opens the database on launch
-├── Database.bas          # SQLite: save scores, leaderboard, profile stats
+├── Database.bas          # SQLite: questions, scores, leaderboard, profile stats
 ├── Level.bas             # Level selection screen
 ├── Kid.bas               # Game screens for each level
 ├── Average.bas

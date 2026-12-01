@@ -53,8 +53,7 @@ Sub Activity_Create(FirstTime As Boolean)
 	myTTS.Initialize("myTTS")
 	myTTS.SetLanguage("en", "US")
 
-	wordList.Initialize
-	wordList.AddAll(Array As String("Bizarre", "Knowledge", "Grammar", "Rhythm", "Courage", "Priority", "Puzzle", "Journey", "Believe", "Whisper"))
+	wordList = Database.GetWords(Level.PlayedMode) ' Load this level's words from SQLite
 
 
 	ShuffleWordList ' Shuffle full word order once per game
@@ -156,32 +155,7 @@ Private Sub ReduceLife
 End Sub
 
 Private Sub BTN_HINT_Click
-	Dim hint As String
-	Select Case currentWord
-		Case "Bizarre"
-			hint = "Very strange or unusual."
-		Case "Knowledge"
-			hint = "Information, understanding, or skill gained from experience or education."
-		Case "Grammar"
-			hint = "The rules of a language for speaking and writing correctly."
-		Case "Rhythm"
-			hint = "A strong, regular repeated pattern of sound or movement."
-		Case "Courage"
-			hint = "The ability to do something that frightens one; bravery."
-		Case "Priority"
-			hint = "Something that is more important than other things and should be dealt with first."
-		Case "Puzzle"
-			hint = "A game or problem that tests a person's ingenuity or knowledge."
-		Case "Journey"
-			hint = "An act of traveling from one place to another."
-		Case "Believe"
-			hint = "To accept that something is true, especially without proof."
-		Case "Whisper"
-			hint = "To speak very softly using one's breath rather than one's voice."
-		Case Else
-			hint = "No hint available."
-	End Select
-	ToastMessageShow(hint, True)
+	ToastMessageShow(Database.GetHint(Level.PlayedMode, currentWord), True)
 End Sub
 
 

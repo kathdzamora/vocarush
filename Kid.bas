@@ -54,8 +54,7 @@ Sub Activity_Create(FirstTime As Boolean)
 	myTTS.Initialize("myTTS")
 	myTTS.SetLanguage("en", "US")
 
-	wordList.Initialize
-	wordList.AddAll(Array As String("Animal", "Banana", "Garden", "Pencil", "Window", "Rainbow", "Pocket", "Turtle", "Pillow", "Button"))
+	wordList = Database.GetWords(Level.PlayedMode) ' Load this level's words from SQLite
 
 
 	ShuffleWordList ' Shuffle full word order once per game
@@ -159,32 +158,7 @@ Private Sub ReduceLife
 End Sub
 
 Private Sub BTN_HINT_Click
-	Dim hint As String
-	Select Case currentWord
-		Case "Animal"
-			hint = "A living creature that is not a human or plant."
-		Case "Banana"
-			hint = "A long curved fruit with a yellow skin."
-		Case "Garden"
-			hint = "A plot of ground where plants such as flowers and vegetables are grown."
-		Case "Pencil"
-			hint = "A tool used for writing or drawing."
-		Case "Window"
-			hint = "An opening in a wall, typically covered with glass."
-		Case "Rainbow"
-			hint = "A colorful arc that appears in the sky when sunlight shines on raindrops."
-		Case "Pocket"
-			hint = "A small pouch sewn into clothing for carrying items."
-		Case "Turtle"
-			hint = "A slow-moving reptile with a shell."
-		Case "Pillow"
-			hint = "A soft cushion for supporting the head while sleeping."
-		Case "Button"
-			hint = "A small, round object used to fasten clothes."
-		Case Else
-			hint = "No hint available."
-	End Select
-	ToastMessageShow(hint, True)
+	ToastMessageShow(Database.GetHint(Level.PlayedMode, currentWord), True)
 End Sub
 
 

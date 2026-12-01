@@ -53,10 +53,7 @@ Sub Activity_Create(FirstTime As Boolean)
 	myTTS.Initialize("myTTS")
 	myTTS.SetLanguage("en", "US")
 
-	wordList.Initialize
-	wordList.AddAll(Array As String( _
-        "Pseudonym", "Onomatopoeia", "Obfuscate", "Conscientious", "Rendezvous", _
-        "Bureaucracy", "Aesthetic", "Rhythm", "Camouflage", "Dilemma"))
+	wordList = Database.GetWords(Level.PlayedMode) ' Load this level's words from SQLite
 
 	ShuffleWordList ' Shuffle full word order once per game
 
@@ -156,32 +153,7 @@ Private Sub ReduceLife
 End Sub
 
 Private Sub BTN_HINT_Click
-	Dim hint As String
-	Select Case currentWord
-		Case "Pseudonym"
-			hint = "A fictitious name used by an author."
-		Case "Onomatopoeia"
-			hint = "A word that imitates a sound."
-		Case "Obfuscate"
-			hint = "To make something unclear or unintelligible."
-		Case "Conscientious"
-			hint = "Wishing to do what's right; diligent."
-		Case "Rendezvous"
-			hint = "A meeting at an agreed time and place."
-		Case "Bureaucracy"
-			hint = "A system of government with many departments."
-		Case "Aesthetic"
-			hint = "Concerned with beauty or the appreciation of beauty."
-		Case "Rhythm"
-			hint = "A strong, regular repeated pattern of sound or movement."
-		Case "Camouflage"
-			hint = "The act of blending in with surroundings."
-		Case "Dilemma"
-			hint = "A situation where a tough decision must be made."
-		Case Else
-			hint = "No hint available."
-	End Select
-	ToastMessageShow(hint, True)
+	ToastMessageShow(Database.GetHint(Level.PlayedMode, currentWord), True)
 End Sub
 
 Private Sub PickRandomWord
