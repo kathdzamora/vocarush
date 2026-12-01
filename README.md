@@ -87,7 +87,7 @@ VocaRush/
 ### Build and Run
 
 ```bash
-git clone https://github.com/yeldsg/vocarush.git
+git clone https://github.com/kathdzamora/vocarush.git
 ```
 
 1. Open `spellingGame.b4a` in B4A.
@@ -101,4 +101,4 @@ VocaRush was built as a team project for a mobile development course (April – 
 ## Author
 
 **Kathrina Marhiel Zamora** · BS Information Technology, Pampanga State University
-GitHub: [@yeldsg](https://github.com/yeldsg) · Portfolio: [yeldsg-portfolio.vercel.app](https://yeldsg-portfolio.vercel.app) · LinkedIn: [linkedin.com/in/yeldsg](https://www.linkedin.com/in/yeldsg)
+GitHub: [@kathdzamora](https://github.com/kathdzamora) · Portfolio: [yeldsg-portfolio.vercel.app](https://yeldsg-portfolio.vercel.app) · LinkedIn: [linkedin.com/in/kathdzamora](https://www.linkedin.com/in/kathdzamora)
